@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101210" />
+  <meta name="description" content="فضای ساده و امن برای گفت‌وگو، ایده‌پردازی و نوشتن." />
+  <title>هم‌صحبت — گفت‌وگوی هوشمند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="نوار کناری">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="هم‌صحبت، صفحه اصلی">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7.5h18a3.5 3.5 0 0 1 3.5 3.5v9a3.5 3.5 0 0 1-3.5 3.5h-8l-6.5 4v-4H7A3.5 3.5 0 0 1 3.5 20v-9A3.5 3.5 0 0 1 7 7.5Z"/><path d="M10 14h.01M16 14h.01M22 14h.01"/></svg></span>
+          <span class="brand-copy"><strong>هم‌صحبت</strong><small>گفت‌وگوی هوشمند</small></span>
+        </a>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="بستن منو" title="بستن منو"><span class="icon">×</span></button>
+      </div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span><span>گفت‌وگوی تازه</span><kbd>⌘ K</kbd></button>
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="جست‌وجو در گفتگوها" aria-label="جست‌وجو در گفتگوها" /><kbd>/</kbd></label>
+      <div class="history-heading"><span>گفتگوهای اخیر</span><button class="quiet-button" id="clearHistory" title="پاک‌کردن تاریخچه">پاک‌کردن</button></div>
+      <nav class="chat-list" id="chatList" aria-label="گفتگوهای اخیر"></nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>حریم خصوصی اولویت ماست</strong><small>گفتگوها روی همین دستگاه ذخیره می‌شوند.</small></span></div>
+        <button class="profile-row" id="profileButton"><span class="avatar user-avatar">م</span><span class="profile-copy"><strong>کاربر مهمان</strong><small>نسخه آزمایشی</small></span><span class="dots">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="openSidebar" aria-label="بازکردن منو" title="بازکردن منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="model-label"><span class="status-dot"></span><span>دستیار گفتگو</span><span class="beta-tag">آزمایشی</span></div>
+        <div class="top-actions"><button class="icon-button" id="themeToggle" aria-label="تغییر پوسته" title="تغییر پوسته"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg></button><button class="share-button" id="exportButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>خروجی گفتگو</span></button></div>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite" aria-label="متن گفتگو">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span class="orb-core"></span><i class="orb-spark spark-one">✳</i><i class="orb-spark spark-two">✦</i><i class="orb-spark spark-three">✧</i></div>
+          <p class="eyebrow"><span></span> یک شروع تازه</p>
+          <h1>امروز چه چیزی<br /><em>در ذهنته؟</em></h1>
+          <p class="welcome-subtitle">برای فکرکردن، نوشتن یا یادگرفتن، از همین‌جا شروع کن.</p>
+          <div class="prompt-grid" id="promptGrid">
+            <button class="prompt-card" data-prompt="برای یک روز پرمشغله، برنامه‌ای واقع‌بینانه و متعادل پیشنهاد بده."><span class="prompt-icon peach">◷</span><span><strong>روزت را برنامه‌ریزی کن</strong><small>یک برنامه ساده و واقع‌بینانه</small></span><span class="card-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="چطور یک عادت تازه را کوچک و پایدار شروع کنم؟ چند راهکار عملی بده."><span class="prompt-icon lilac">✳</span><span><strong>ایده‌ای را به عادت تبدیل کن</strong><small>قدم‌های کوچک برای شروع</small></span><span class="card-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="این متن را روان‌تر و حرفه‌ای‌تر بازنویسی کن: [متن خودت را اینجا وارد کن]"><span class="prompt-icon mint">✎</span><span><strong>در نوشتن کمک بگیر</strong><small>بازنویسی با لحن دلخواهت</small></span><span class="card-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="یک مفهوم پیچیده را با مثال‌های روزمره و زبان ساده برایم توضیح بده."><span class="prompt-icon blue">⌘</span><span><strong>چیزی تازه یاد بگیر</strong><small>توضیح ساده، همراه با مثال</small></span><span class="card-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="پیامت را بنویس…" aria-label="پیام شما"></textarea>
+          <div class="composer-bottom"><div class="composer-tools"><button class="tool-button" type="button" id="attachButton" title="افزودن فایل (به‌زودی)" aria-label="افزودن فایل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12.5 6.6-6.6a3.2 3.2 0 0 1 4.5 4.5L10 19.5a5 5 0 0 1-7-7L12 3.5"/></svg><span>افزودن</span></button><span class="tool-separator"></span><span class="composer-hint">Enter برای ارسال <kbd>↵</kbd></span></div><button class="send-button" type="submit" id="sendButton" aria-label="ارسال پیام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 16-7-6.5 16-2.7-6.8L4 11Z"/><path d="m10.8 13.2 4.4-4.4"/></svg></button></div>
+        </form>
+        <p class="disclaimer">این نسخه نمایشی است و به مدل هوش مصنوعی متصل نیست. پاسخ‌ها نمونه‌ای هستند؛ اطلاعات حساس را وارد نکن.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
